@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foodie Hub Restaurant</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#fffaf2;color:#282722}
+header{background:#315e48;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h1{margin:0}header span{color:#f4a17d}nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{padding:60px 7%;display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center}.hero img{width:100%;border-radius:22px;max-height:400px;object-fit:cover}
+h2{color:#315e48}button{cursor:pointer;border:0;background:#e65b35;color:white;border-radius:20px;padding:10px 15px;font-weight:bold}
+section{padding:30px 7%}.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.card{background:white;border-radius:15px;overflow:hidden;border:1px solid #eee}.card img{width:100%;height:180px;object-fit:cover}.card div{padding:15px}
+.filters{margin:15px 0}.filters button{margin:4px;background:#315e48}.cart,.booking{background:#f3e8d9;padding:20px;border-radius:16px;margin-top:20px}
+input,select,textarea{padding:10px;border:1px solid #bbb;border-radius:8px;margin:5px;width:min(100%,260px)}footer{text-align:center;background:#282722;color:white;padding:25px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}nav{margin-top:10px}}
+</style></head><body>
+<header><h1>Foodie<span>Hub.</span></h1><nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#booking">Book</a><a href="#cart">Cart</a></nav></header>
+<div class="hero"><div><p>GOOD FOOD, GOOD MOOD</p><h2 style="font-size:46px">Cravings meet<br>their match.</h2><p>Fresh ingredients, comfort-food favourites and a little extra love in every bite.</p><a href="#menu"><button>Explore Menu</button></a></div><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80" alt="Restaurant dishes"></div>
+<section id="menu"><h2>Our Menu</h2><p>Choose your favourites and add them to your cart.</p><div class="filters"><button onclick="filter('All')">All</button><button onclick="filter('Burger')">Burgers</button><button onclick="filter('Pizza')">Pizza</button><button onclick="filter('Pasta')">Pasta</button><button onclick="filter('Sides')">Sides</button><button onclick="filter('Dessert')">Desserts</button><button onclick="filter('Drink')">Drinks</button></div><div class="menu" id="menuGrid"></div></section>
+<section id="about"><h2>About Foodie Hub</h2><p>We believe good food brings people together. Foodie Hub is a student website concept featuring delicious menu favourites, a friendly design and simple ordering interaction.</p></section>
+<section id="booking"><h2>Book a Table</h2><div class="booking"><form id="bookForm"><input required placeholder="Your name"><input required type="tel" placeholder="Phone number"><input required type="date"><select required><option value="">Number of guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select><input required type="time"><textarea placeholder="Special request (optional)"></textarea><button>Request Booking</button></form><p id="bookingMsg"></p></div></section>
+<section id="cart"><h2>Your Cart</h2><div class="cart"><div id="cartItems">Cart is empty.</div><h3>Total: ₹<span id="total">0</span></h3><button onclick="order()">Place Demo Order</button><p id="orderMsg"></p></div></section>
+<footer>Foodie Hub · Fresh. Flavorful. Made with care.<br><small>Student demonstration website. Orders and bookings are not submitted to a real restaurant.</small></footer>
+<script>
+const items=[
+['Classic Burger','Burger',249,'Juicy burger with cheese and house sauce.','https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80'],
+['Veg Burger','Burger',199,'Crispy veggie patty with fresh toppings.','https://images.unsplash.com/photo-1520072959219-c595dc870360?auto=format&fit=crop&w=800&q=80'],
+['Margherita Pizza','Pizza',299,'Tomato, mozzarella and basil.','https://images.unsplash.com/photo-1574069554423-4e2e6b8e5f18?auto=format&fit=crop&w=800&q=80'],
+['Loaded Pizza','Pizza',349,'Cheese, olives, peppers and onions.','https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=800&q=80'],
+['Alfredo Pasta','Pasta',279,'Creamy pasta with herbs.','https://images.unsplash.com/photo-1645112411341-6c4fd023714a?auto=format&fit=crop&w=800&q=80'],
+['French Fries','Sides',119,'Golden and crispy fries.','https://images.unsplash.com/photo-1573080496219-bb080dd4f8f4?auto=format&fit=crop&w=800&q=80'],
+['Chocolate Brownie','Dessert',149,'Rich chocolate dessert.','https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80'],
+['Cold Coffee','Drink',129,'Smooth chilled coffee.','https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80']];
+let cart={};
+function renderMenu(cat='All'){document.getElementById('menuGrid').innerHTML=items.filter(x=>cat==='All'||x[1]===cat).map((x,i)=>`<article class="card"><img loading="lazy" src="${x[4]}" alt="${x[0]}"><div><h3>${x[0]}</h3><p>${x[3]}</p><strong>₹${x[2]}</strong><p><button onclick="add('${x[0]}')">Add to Cart</button></p></div></article>`).join('')}
+function filter(cat){renderMenu(cat)}
+function add(name){cart[name]=(cart[name]||0)+1;renderCart()}
+function renderCart(){let count=0,sum=0;let html='';for(const name in cart){let x=items.find(i=>i[0]===name);count+=cart[name];sum+=x[2]*cart[name];html+=`<p>${name} × ${cart[name]} — ₹${x[2]*cart[name]} <button onclick="removeItem('${name}')">Remove</button></p>`}document.getElementById('cartItems').innerHTML=html||'Cart is empty.';document.getElementById('total').textContent=sum}
+function removeItem(name){if(cart[name]>1)cart[name]--;else delete cart[name];renderCart()}
+function order(){document.getElementById('orderMsg').textContent=Object.keys(cart).length?'Demo order prepared. No order/payment is connected.':'Please add items first.'}
+document.getElementById('bookForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('bookingMsg').textContent='Booking request noted (demo only; not sent to a restaurant).';e.target.reset()});
+renderMenu();renderCart();
+</script></body></html>
